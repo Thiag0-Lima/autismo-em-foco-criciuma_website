@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Site sobre o Transtorno do Espectro Autista (TEA) em Criciúma. Informações, recursos e redes de apoio à comunidade neurodivergente.">
+<title>Autismo em Foco — Criciúma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #2C5F8A;
+  --primary-light: #EBF3FA;
+  --accent: #F2A07E;
+  --accent-hover: #E08B65;
+  --text-primary: #1A1A1A;
+  --text-secondary: #5C5C5C;
+  --text-light: #F2F2F2;
+  --bg-white: #FFFFFF;
+  --bg-light: #F7F9FC;
+  --border: #DEE2E7;
+  --success: #4CAF7D;
+  --focus: #F2A07E;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.10);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: 'Open Sans', sans-serif; color: var(--text-primary); background: var(--bg-white); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+h1,h2,h3,h4,h5,h6 { font-family: 'Poppins', sans-serif; line-height: 1.25; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.skip-link {
+  position: absolute; top: -100%; left: 0;
+  background: var(--primary); color: white;
+  padding: 8px 16px; font-family: 'Poppins', sans-serif; font-weight: 500;
+  z-index: 9999; border-radius: 0 0 8px 0;
+}
+.skip-link:focus { top: 0; }
+
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+/* Navigation */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 72px; transition: all 300ms ease;
+}
+.nav.scrolled {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+}
+.nav .container { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.logo { display: flex; align-items: center; gap: 8px; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.02em; }
+.logo-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; }
+.logo-icon svg { width: 18px; height: 18px; fill: var(--primary); }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a {
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+  color: var(--text-secondary); transition: color 200ms;
+}
+.nav-links a:hover { color: var(--primary); }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 24px; border-radius: 9999px;
+  font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600;
+  background: var(--accent); color: white; border: none; cursor: pointer;
+  transition: all 200ms; box-shadow: var(--shadow-sm);
+}
+.btn:hover { background: var(--accent-hover); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.btn svg { width: 14px; height: 14px; }
+.btn-white {
+  background: white; color: var(--primary); padding: 14px 36px; font-size: 15px;
+}
+.btn-white:hover { background: #f8f8f8; }
+.btn-large { padding: 14px 32px; font-size: 16px; }
+.btn-large svg { width: 18px; height: 18px; }
+
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; color: var(--text-primary); }
+.hamburger svg { width: 24px; height: 24px; }
+
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 200; background: var(--bg-white);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  opacity: 0; pointer-events: none; transition: opacity 200ms;
+}
+.mobile-menu.open { opacity: 1; pointer-events: auto; }
+.mobile-menu a {
+  font-family: 'Poppins', sans-serif; font-size: 24px; font-weight: 600;
+  color: var(--text-primary); transition: color 200ms;
+}
+.mobile-menu a:hover { color: var(--primary); }
+.close-menu {
+  position: absolute; top: 20px; right: 20px;
+  background: none; border: none; cursor: pointer; padding: 8px;
+}
+.close-menu svg { width: 24px; height: 24px; }
+
+/* Hero */
+.hero {
+  min-height: 100vh; padding-top: 120px; padding-bottom: 96px;
+  display: flex; align-items: center;
+}
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.hero h1 {
+  font-size: clamp(32px, 5vw, 48px); font-weight: 700;
+  color: var(--text-primary); letter-spacing: -0.02em; line-height: 1.15;
+}
+.hero p { font-size: 18px; color: var(--text-secondary); margin-top: 16px; max-width: 480px; line-height: 1.7; }
+.hero-cta { margin-top: 32px; }
+.hero-img { display: flex; justify-content: center; }
+.hero-img svg { max-width: 100%; height: auto; max-height: 420px; }
+
+.main_text {
+    font-size: 1.8rem;
+    margin-top: 2rem;
+    color: #34495e;
+}
+
+/* Cores das palavras em destaque na sua frase */
+.t1 { color: #e57373; font-weight: bold; }
+.t2 { color: #5a9bd4; font-weight: bold; }
+.t3 { color: #3bb150; font-weight: bold; }
+.t4 { color: #f4d06f; font-weight: bold; }
+
+.scroll-indicator {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  color: var(--text-secondary);
+  animation: bounce 2s ease-in-out infinite;
+}
+.scroll-indicator.hidden { display: none; }
+@keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+/* Sections */
+.section { padding: 96px 0; }
+.section-alt { background: var(--bg-light); }
+
+.section-header { text-align: center; margin-bottom: 64px; }
+.badge {
+  display: inline-block; padding: 6px 16px; border-radius: 9999px;
+  background: var(--primary-light); color: var(--primary);
+  font-size: 14px; font-family: 'Open Sans', sans-serif;
+}
+.section-header h2 {
+  margin-top: 16px; font-size: clamp(28px, 4vw, 36px); font-weight: 600;
+  color: var(--text-primary); letter-spacing: -0.01em;
+}
+.section-header p { margin-top: 16px; font-size: 16px; color: var(--text-secondary); max-width: 680px; margin-left: auto; margin-right: auto; }
+
+/* Cards */
+.cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px;  }
+.card {
+  background: white; border-radius: 12px; padding: 32px;
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  transition: all 300ms ease;
+}
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.card-icon {
+  width: 56px; height: 56px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+}
+.card-icon svg { width: 28px; height: 28px; }
+.card h3 { font-size: 20px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; }
+.card p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; }
+
+/* Support cards */
+.support-card {
+  background: var(--bg-light); border-radius: 12px; padding: 32px;
+  border: 1px solid var(--border); transition: all 300ms ease;
+}
+.support-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.support-card .card-icon { margin-bottom: 16px; }
+.support-card h3 { font-size: 20px; font-weight: 600; }
+.support-card .type { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+.support-card .desc { margin-top: 16px; font-size: 16px; color: var(--text-secondary); line-height: 1.7; }
+.support-card .contact { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.support-card .contact span { font-size: 14px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+.support-card .contact svg { width: 16px; height: 16px; flex-shrink: 0; }
+.support-card .tag {
+  display: inline-block; margin-top: 20px; padding: 6px 16px;
+  background: var(--primary-light); color: var(--primary);
+  border-radius: 9999px; font-size: 14px;
+}
+
+/* Stats */
+.stat-card {
+  background: white; border-radius: 12px; padding: 40px 32px;
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  text-align: center; position: relative; overflow: hidden;
+}
+.stat-card .stat-icon { position: absolute; top: 24px; right: 24px; opacity: 0.3; }
+.stat-card .stat-icon svg { width: 32px; height: 32px; }
+.stat-card .number { font-family: 'Poppins', sans-serif; font-size: 48px; font-weight: 700; line-height: 1; }
+.stat-card .label { margin-top: 16px; font-size: 16px; color: var(--text-secondary); line-height: 1.7; }
+.stat-card .source { margin-top: 12px; font-size: 14px; color: var(--text-secondary); font-style: italic; }
+
+/* Additional resources */
+.resources { margin-top: 64px; text-align: center; }
+.resources h4 { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px; }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.tag {
+  display: inline-block; padding: 8px 16px; border-radius: 9999px;
+  background: var(--primary-light); color: var(--primary); font-size: 14px;
+  transition: all 200ms; cursor: default;
+}
+.tag:hover { background: var(--primary); color: white; }
+
+/* CTA Section */
+.cta-section { background: var(--primary); padding: 96px 0; text-align: center; }
+.cta-section h2 { color: white; font-size: clamp(28px, 4vw, 36px); font-weight: 600; }
+.cta-section p { color: rgba(255,255,255,0.9); font-size: 18px; max-width: 640px; margin: 16px auto 0; line-height: 1.7; }
+.cta-section .cta-btn-wrap { margin-top: 32px; }
+.cta-section .note { color: rgba(255,255,255,0.7); font-size: 14px; margin-top: 16px; }
+
+/* Map */
+.map-wrap { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border); height: 480px; }
+.map-wrap iframe { width: 100%; height: 100%; border: 0; }
+.map-fallback { margin-top: 16px; text-align: center; font-size: 14px; color: var(--text-secondary); }
+.map-fallback a { color: var(--primary); text-decoration: underline; }
+
+/* Footer */
+.footer { background: var(--bg-light); padding: 96px 0 64px; }
+.footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.footer h4 { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px; }
+.footer p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.footer ul { list-style: none; }
+.footer li + li { margin-top: 12px; }
+.footer a { font-size: 14px; color: var(--text-secondary); transition: color 200ms; display: inline-flex; align-items: center; gap: 4px; }
+.footer a:hover { color: var(--primary); }
+.footer a svg { width: 12px; height: 12px; flex-shrink: 0; }
+.social { display: flex; gap: 16px; margin-top: 16px; }
+.social a { color: var(--text-secondary); transition: color 200ms; }
+.social a:hover { color: var(--primary); }
+.social svg { width: 20px; height: 20px; }
+.footer-bottom { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--border); text-align: center; font-size: 14px; color: var(--text-secondary); }
+
+/* Back to top */
+.back-to-top {
+  position: fixed; bottom: 24px; right: 24px; z-index: 100;
+  width: 48px; height: 48px; border-radius: 50%; background: var(--primary);
+  color: white; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md);
+  opacity: 0; pointer-events: none; transition: opacity 300ms, transform 200ms;
+}
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+.back-to-top:hover { background: var(--accent); transform: scale(1.05); }
+.back-to-top svg { width: 20px; height: 20px; }
+
+/* Animations */
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 600ms ease, transform 600ms ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.fade-in-delay-1 { transition-delay: 100ms; }
+.fade-in-delay-2 { transition-delay: 200ms; }
+.fade-in-delay-3 { transition-delay: 300ms; }
+.fade-in-delay-4 { transition-delay: 400ms; }
+
+/* Counter animation */
+.counter { font-variant-numeric: tabular-nums; }
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-grid p { margin-left: auto; margin-right: auto; }
+  .hero-grid .hero-img { order: -1; }
+  .hero-img svg { max-height: 300px; }
+}
+@media (max-width: 767px) {
+  .nav-links { display: none; }
+  .hamburger { display: block; }
+  .hero { min-height: auto; padding-top: 100px; padding-bottom: 64px; }
+  .section { padding: 64px 0; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-grid { gap: 32px; }
+  .map-wrap { height: 320px; }
+  .stat-card .number { font-size: 36px; }
+  .cta-section { padding: 64px 0; }
+  .footer { padding: 64px 0 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<a href="#conteudo" class="skip-link">Pular para conteúdo</a>
+
+<!-- Navigation -->
+<nav class="nav" id="navbar" aria-label="Navegação principal">
+  <div class="container">
+    <a href="#inicio" class="logo">
+      <span class="logo-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </span>
+      AUTISMO EM FOCO - CRICIÚMA
+    </a>
+    <div class="nav-links">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#apoio">Apoio</a>
+      <a href="#pesquisa">Pesquisa</a>
+      <a href="#mapa">Mapa</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdEtIcmUl1fUKheB_iRVJE5yEiXCJrMxVYSVB0IrDnWn_nE5A/viewform?usp=sharing&ouid=117870722093858747396" target="_blank" rel="noopener noreferrer" class="btn">
+        Participe da Pesquisa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+    <button class="hamburger" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" id="closeMenu" aria-label="Fechar menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="#inicio" class="mobile-link">Início</a>
+  <a href="#sobre" class="mobile-link">Sobre</a>
+  <a href="#apoio" class="mobile-link">Apoio</a>
+  <a href="#pesquisa" class="mobile-link">Pesquisa</a>
+  <a href="#mapa" class="mobile-link">Mapa</a>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSdEtIcmUl1fUKheB_iRVJE5yEiXCJrMxVYSVB0IrDnWn_nE5A/viewform?usp=sharing&ouid=117870722093858747396" target="_blank" rel="noopener noreferrer" class="btn btn-large" style="margin-top:8px">
+    Participe da Pesquisa
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+  </a>
+</div>
+
+<!-- Hero -->
+<section id="inicio" class="hero" style="position:relative">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1 class="fade-in">Você não está sozinho no espectro
+          <p class="main_text">
+                "<span class="t1">AUTISMO EM FOCO</span>: um mundo de possibilidades que florescem com <span class="t2">INCLUSÃO</span>, <span class="t3">RESPEITO</span> e <span class="t4">AMOR</span>."
+          </p>
+
+        </h1>
+        
+        <p class="fade-in fade-in-delay-1">Conectando famílias, educadores e a comunidade de Criciúma com informações, recursos e redes de apoio ao Transtorno do Espectro Autista.</p>
+        <div class="hero-cta fade-in fade-in-delay-2">
+          <a href="#apoio" class="btn btn-large">
+            Encontre apoio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-img fade-in fade-in-delay-1">
+        <!-- Hero Illustration SVG -->
+        <img src="images/child-smiling-with-hands-full-paint.jpg" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator" id="scrollInd">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section id="sobre" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">SOBRE O TEA</span>
+      <h2>Entendendo o Autismo</h2>
+      <p>O Transtorno do Espectro Autista é uma condição de neurodesenvolvimento que afeta a forma como uma pessoa percebe o mundo, se comunica e interage com outros. Cada pessoa autista é única — por isso usamos a palavra "espectro".</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card fade-in">
+        <div class="card-icon" style="background:var(--primary-light)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h3>Um Espectro, Infinitas Possibilidades</h3>
+        <p>O TEA se manifesta de formas diferentes em cada pessoa. Algumas características incluem diferenças na comunicação social, padrões de comportamento repetitivos e interesses específicos intensos. Cada traço é parte do que torna a pessoa única.</p>
+      </div>
+      <div class="card fade-in fade-in-delay-1">
+        <div class="card-icon" style="background:rgba(242,160,126,0.15)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Inclusão Começa com o Entendimento</h3>
+        <p>A inclusão de pessoas com TEA em escolas, locais de trabalho e espaços sociais beneficia toda a sociedade. Com apoio adequado, estratégias de comunicação visual e ambientes sensorialmente amigáveis, todos podem participar plenamente.</p>
+      </div>
+      <div class="card fade-in fade-in-delay-2">
+        <div class="card-icon" style="background:rgba(76,175,125,0.15)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3>Direitos Garantidos por Lei</h3>
+        <p>No Brasil, a Lei Berenice Piana (12.764/2012) garante às pessoas com TEA acesso a diagnóstico precoce, tratamento, educação inclusiva e proteção social. Em Criciúma, políticas municipais fortalecem esses direitos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Apoio -->
+<section id="apoio" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">REDES DE APOIO</span>
+      <h2>Onde Encontrar Ajuda em Criciúma</h2>
+      <p>Conheça as organizações, profissionais e serviços públicos que oferecem acolhimento e atendimento especializado para pessoas com TEA e suas famílias na região.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="support-card fade-in">
+        <div class="card-icon" style="background:var(--primary-light)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>AMA Criciúma</h3>
+        <p class="type">Associação de Amigos do Autista</p>
+        <p class="desc">Oferece atendimento terapêutico multidisciplinar, incluindo psicologia, fonoaudiologia, terapia ocupacional e musicoterapia para crianças e adolescentes com TEA.</p>
+        <div class="contact">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(48) 3462-9804</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>R. Antônio Rossi - Vila Zuleima, Criciúma - SC, 88817-140, Criciúma/SC</span>
+        </div>
+        <span class="tag">Atendimento presencial</span>
+        <span class="tag"> <a href="https://www.instagram.com/ama.criciuma?igsh=N2FqMmRiN3lydnB4" target="_blank" rel="noopener noreferrer">Acesse o Instagram</a></span>
+      </div>
+      <div class="support-card fade-in fade-in-delay-1">
+        <div class="card-icon" style="background:rgba(242,160,126,0.15)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>APAE</h3>
+        <p class="type">Associação de Pais e Amigos dos Excepcionais de Criciúma</p>
+        <p class="desc">Também atende pessoas com múltiplas deficiências, incluindo TEA. Desenvolve programas de estimulação precoce, integração social e apoio às famílias.</p>
+        <div class="contact">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (48) 3438-1457</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>R. Imigrante de Luca, 600 - Pinheirinho, Criciúma - SC, 88804-600</span>
+        </div>
+        <span class="tag">Múltiplas deficiências</span>
+        <span class="tag"> <a href="https://www.instagram.com/apae.criciuma/" target="_blank" rel="noopener noreferrer">Acesse o Instagram</a></span>
+      </div>
+    </div>
+    <div class="resources">
+      <h4>Outros Recursos</h4>
+      <div class="tags">
+        <span class="tag"><a href="https://agendamentocras.com.br/creas-criciuma/" target="_blank" rel="noopener noreferrer">Centro de Referência Especializado em Assistência Social (CREAS)</a></span>
+        <span class="tag"><a href="https://www.instagram.com/assistenciasocialcriciuma/" target="_blank" rel="noopener noreferrer">Secretaria de Assistência Social de Criciúma</a></span>
+        <span class="tag"><a href="https://www.criciuma.sc.gov.br/" target="_blank" rel="noopener noreferrer">Prefeitura de Criciúma</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pesquisa -->
+<section id="pesquisa" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">DADOS E PESQUISA</span>
+      <h2>O Autismo em Números</h2>
+      <p>Dados que mostram a relevância do tema em nossa comunidade e no país.</p>
+    </div>
+<section class="research-container">
+        <div class="research-header">
+            <h2>Percepção Social sobre o Autismo (TEA)</h2>
+            <p>Análise quantitativa e qualitativa com base em dados coletados de formulários da comunidade.</p>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-users-slash"></i></div>
+                <div class="kpi-info">
+                    <h3>60.6%</h3>
+                    <p>Acreditam que a sociedade <strong>NÃO</strong> está preparada para a inclusão.</p>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-brain"></i></div>
+                <div class="kpi-info">
+                    <h3>81.8%</h3>
+                    <p>Reconhecem corretamente o TEA como uma <strong>Condição Neurológica</strong>.</p>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+                <div class="kpi-info">
+                    <h3>89.4%</h3>
+                    <p>Possuem contato próximo ou familiar com alguém diagnosticado.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Maiores Desafios Enfrentados</h3>
+                <canvas id="challengesChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Nível de Conhecimento Declarado</h3>
+                <canvas id="knowledgeChart"></canvas>
+            </div>
+        </div>
+
+        <div class="testimonials-section">
+            <h3>Caminhos para a Inclusão (O que dizem os participantes)</h3>
+            <div class="testimonial-container">
+                <div class="testimonial-card active">
+                    <p class="quote">"A conscientização de que cada pessoa dentro do espectro é única e com suas próprias características, assim como as pessoas típicas..."</p>
+                    <span class="author">— Familiar / Perfil Educador</span>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"Preparar, educar todos os professores sobre o autismo. A escola é o principal vetor de construção de cultura e educação para a sociedade."</p>
+                    <span class="author">— Familiar (Acima de 50 anos)</span>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"Incentivando-as a mostrarem seu talento, implementar projetos para que possam praticar esportes frequentemente. Segurança e confiança são os pilares da inclusão."</p>
+                    <span class="author">— Amigo / Conhecido (18 a 30 anos)</span>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"Campanhas de mídia, personagens de telenovelas que esclareçam a realidade do autismo sem romancear as dificuldades e diferenças entre os níveis de suporte."</p>
+                    <span class="author">— Familiar (31 a 50 anos)</span>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+                <button id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+</section>
+
+<!-- Formulário / Participe -->
+<section class="cta-section">
+  <div class="container">
+    <div class="fade-in">
+      <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="white" stroke-width="1.5" style="margin:0 auto 24px; opacity:0.9"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <h2>Sua Voz é Importante</h2>
+      <p>Estamos coletando relatos e experiências da comunidade sobre o acesso a serviços de apoio ao TEA em Criciúma. Seu relato pode ajudar a melhorar os recursos disponíveis para outras famílias.</p>
+      <div class="cta-btn-wrap">
+        <a href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-large">
+          Preencher o Formulário
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+      <p class="note">Leva apenas 5 minutos. Seus dados serão tratados de forma anônima e confidencial.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Mapa -->
+<section id="mapa" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">MAPA INTERATIVO</span>
+      <h2>Localizações Úteis em Criciúma</h2>
+      <p>Encontre facilmente os pontos de apoio e atendimento na cidade.</p>
+    </div>
+    <div class="map-wrap">
+      <iframe
+        title="Mapa de Criciúma com localizações úteis"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d112860.80203990975!2d-49.4524!3d-28.6784!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9521825f1a63f3af%3A0xf6c19b1e2b5e6b0!2sCrici%C3%BAma%2C%20SC!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <p class="map-fallback">Não consegue ver o mapa? <a href="https://www.google.com/maps/search/AMA+Criciúma+autismo" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a></p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px">
+          <span class="logo-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:var(--primary)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </span>
+          <span style="font-family:'Poppins',sans-serif; font-weight:500; font-size:14px">TEA Criciúma</span>
+        </div>
+        <p>Projeto acadêmico da UNINTER — Criciúma/SC, com foco em inclusão e apoio à comunidade neurodivergente de Criciúma.</p>
+      </div>
+      <div>
+        <h4>Links Úteis</h4>
+        <ul>
+          <li><a href="https://www.criciuma.sc.gov.br/" target="_blank" rel="noopener noreferrer">Site: Prefeitura de Criciúma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></li>
+          <li><a href="https://www.instagram.com/assistenciasocialcriciuma/" target="_blank" rel="noopener noreferrer">Secretaria de Assistência Social de Criciúma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></li>
+          <li><a href="https://agendamentocras.com.br/creas-criciuma/" target="_blank" rel="noopener noreferrer">CREAS Criciuma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Créditos</h4>
+        <p>Desenvolvido por <a style="color:var(--primary); font-weight:600;" href="https://www.instagram.com/tholiveiraxx" target="_blank" rel="noopener noreferrer">Thiago Lima</a> como projeto acadêmico na UNINTER, Polo de Criciúma-SC.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> TEA Criciúma. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" aria-label="Voltar ao topo da página">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script>
+// === NAVBAR SCROLL ===
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// === MOBILE MENU ===
+const menuBtn = document.getElementById('menuBtn');
+const closeMenu = document.getElementById('closeMenu');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileLinks = mobileMenu.querySelectorAll('.mobile-link');
+
+function toggleMenu(open) {
+  mobileMenu.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+menuBtn.addEventListener('click', () => toggleMenu(true));
+closeMenu.addEventListener('click', () => toggleMenu(false));
+mobileLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
+// === SCROLL INDICATOR ===
+const scrollInd = document.getElementById('scrollInd');
+window.addEventListener('scroll', () => {
+  if (scrollInd) scrollInd.classList.toggle('hidden', window.scrollY > 100);
+});
+
+// === BACK TO TOP ===
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backToTop.classList.toggle('visible', window.scrollY > 400);
+});
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// === SCROLL ANIMATIONS (Intersection Observer) ===
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// === COUNTER ANIMATION ===
+function animateCounter(el, duration) {
+  const target = el.dataset.target;
+  if (!target) return;
+
+  // Parse the numeric part
+  const hasDecimal = target.includes('.');
+  const numericMatch = target.match(/[0-9.]+/);
+  if (!numericMatch) return;
+
+  const numericValue = parseFloat(numericMatch[0]);
+  const prefix = target.substring(0, target.indexOf(numericMatch[0]));
+  const suffix = target.substring(target.indexOf(numericMatch[0]) + numericMatch[0].length);
+
+  const startTime = performance.now();
+
+  function tick(currentTime) {
+    const elapsed = (currentTime - startTime) / 1000;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = numericValue * eased;
+
+    if (hasDecimal) {
+      el.textContent = prefix + current.toFixed(1) + suffix;
+    } else {
+      el.textContent = prefix + Math.round(current).toLocaleString('pt-BR') + suffix;
+    }
+
+    if (progress < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      el.textContent = target;
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(entry.target, 1.5);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+// === YEAR ===
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<script src="script.js"></script>
+</body>
+</html>
